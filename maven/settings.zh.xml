@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+已根据一个或多个贡献者许可协议向 Apache 软件基金会（ASF）授予许可。
+有关更多信息，请参阅随本工作分发的 NOTICE 文件，
+其中包含版权归属信息。本文件依据 Apache 许可证 2.0 版
+（以下简称“许可证”）向您授予许可；除遵守许可证外，
+不得使用本文件。您可以在以下位置获取许可证副本：
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+除适用法律另有要求或经书面约定外，依据许可证分发的软件
+均按“原样”提供，不附带任何明示或暗示的保证或条件。
+有关许可证规定的权限和限制，请参阅许可证。
+-->
+
+<!--
+ | 此文件是 Maven 的配置文件。可以在两个级别指定：
+ |
+ |  1. 用户级别。此 settings.xml 文件为单个用户提供配置，
+ |                 通常位于 ${user.home}/.m2/settings.xml。
+ |
+ |                 注意：可以通过以下命令行选项覆盖此位置：
+ |
+ |                 -s /path/to/user/settings.xml
+ |
+ |  2. 全局级别。此 settings.xml 文件为一台机器上的所有 Maven
+ |                 用户提供配置（假设他们使用同一个 Maven 安装）。
+ |                 通常位于
+ |                 ${maven.conf}/settings.xml.
+ |
+ |                 注意：可以通过以下命令行选项覆盖此位置：
+ |
+ |                 -gs /path/to/global/settings.xml
+ |
+ | 此示例文件中的各个部分旨在帮助您快速充分利用 Maven 安装。
+ | 在适当的位置提供了默认值（未指定设置时使用的值）。
+ |
+ |-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <!-- localRepository
+   | Maven 用于存储构件的本地仓库路径。
+   |
+   | 默认值：${user.home}/.m2/repository
+  <localRepository>/path/to/local/repo</localRepository>
+  -->
+
+  <!-- interactiveMode
+   | 此项决定 Maven 在需要输入时是否提示您。若设为 false，
+   | Maven 将为相关参数使用合理的默认值，该值可能基于其他设置。
+   |
+   | 默认值：true
+  <interactiveMode>true</interactiveMode>
+  -->
+
+  <!-- offline
+   | 决定 Maven 在执行构建时是否尝试连接网络。
+   | 此项会影响构件下载、构件部署等操作。
+   |
+   | 默认值：false
+  <offline>false</offline>
+  -->
+
+  <!-- pluginGroups
+   | 此列表包含在按插件前缀解析插件时需要搜索的其他组织标识符，例如
+   | 执行“mvn prefix:goal”之类的命令行时。如果列表中尚未包含，
+   | Maven 会自动添加“org.apache.maven.plugins”和“org.codehaus.mojo”这两个组织标识符。
+   |-->
+  <pluginGroups>
+    <!-- pluginGroup
+     | 指定用于查找插件的其他组织标识符。
+    <pluginGroup>com.your.plugins</pluginGroup>
+    -->
+  </pluginGroups>
+
+  <!-- TODO 代理可以从何时开始按此方式选择？ -->
+  <!-- proxies
+   | 此列表包含可在此机器上用于连接网络的代理。
+   | 除非通过系统属性或命令行开关另行指定，否则将使用此列表中第一个标记为活动的代理配置。
+   |-->
+  <proxies>
+    <!-- proxy
+     | 用于连接网络的一个代理的配置说明。
+     |
+    <proxy>
+      <id>optional</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <username>proxyuser</username>
+      <password>proxypass</password>
+      <host>proxy.host.net</host>
+      <port>80</port>
+      <nonProxyHosts>local.net|some.host.com</nonProxyHosts>
+    </proxy>
+    -->
+  </proxies>
+
+  <!-- servers
+   | 此列表包含身份验证配置，以系统中使用的服务器 ID 为键。
+   | Maven 连接远程服务器时可以使用身份验证配置。
+   |-->
+  <servers>
+    <!-- server
+     | 指定连接特定服务器时使用的身份验证信息，该服务器由系统中的唯一名称标识
+     | （即下方“id”属性所指的值）。
+     |
+     | 注意：应指定用户名/密码，或者指定私钥/密钥口令，因为这些配对是一起使用的。
+     |
+    <server>
+      <id>deploymentRepo</id>
+      <username>repouser</username>
+      <password>repopwd</password>
+    </server>
+    -->
+
+    <!-- 另一个使用密钥进行身份验证的示例。
+    <server>
+      <id>siteServer</id>
+      <privateKey>/path/to/private/key</privateKey>
+      <passphrase>可选；未使用时请留空。</passphrase>
+    </server>
+    -->
+  </servers>
+
+  <!-- mirrors
+   | 此列表包含用于从远程仓库下载构件的镜像。
+   |
+   | 工作方式如下：POM 可以声明用于解析特定构件的仓库。
+   | 但是，该仓库在流量较大时可能会出现问题，因此可以将它镜像到多个位置。
+   |
+   | 仓库定义具有唯一的 ID，因此我们可以为该仓库创建镜像引用，
+   | 将镜像站点作为替代下载地址。镜像站点将成为该仓库的首选服务器。
+   |-->
+  <mirrors>
+    <!-- mirror
+     | 指定用于替代指定仓库的仓库镜像站点。此镜像所服务的仓库 ID
+     | 应与此镜像的 mirrorOf 元素匹配。ID 用于继承和直接查找，
+     | 并且在所有镜像中必须唯一。
+     |
+    <mirror>
+      <id>mirrorId</id>
+      <mirrorOf>repositoryId</mirrorOf>
+      <name>此镜像的人类可读名称。</name>
+      <url>http://my.repository.com/repo/path</url>
+    </mirror>
+     -->
+    <mirror>
+      <id>maven-default-http-blocker</id>
+      <mirrorOf>external:http:*</mirrorOf>
+      <name>用于镜像最初通过 HTTP 使用的外部仓库的伪仓库。</name>
+      <url>http://0.0.0.0/</url>
+      <blocked>true</blocked>
+    </mirror>
+  </mirrors>
+
+  <!-- profiles
+   | 此列表包含可通过多种方式激活的 profile，也会修改构建过程。
+   | settings.xml 中提供的 profile 用于提供特定于本机的路径和仓库位置，
+   | 使构建能够在本地环境中正常运行。
+   |
+   | 例如，如果您有一个需要了解 Tomcat 实例安装位置的集成测试插件（如 cactus），
+   | 可以在此处提供一个变量，以便在构建过程中解析该变量并配置 cactus 插件。
+   |
+   | 如前所述，profile 可以通过多种方式激活。本文档（settings.xml）的 activeProfiles
+   | 部分稍后会讨论。另一种方式主要依赖属性检测：匹配属性的特定值，
+   | 或仅检查属性是否存在。Profile 也可以按 JDK 版本前缀激活，例如在 JDK 版本为
+   | 1.4.2_07 上执行构建时，值“1.4”可能会激活某个 profile。
+   | 最后，也可以通过命令行直接指定活动 profile 列表。
+   |
+   | 注意：对于 settings.xml 中定义的 profile，只能指定构件仓库、插件仓库，
+   |       以及供 POM 中插件配置变量使用的自由格式属性。
+   |
+   |-->
+  <profiles>
+    <!-- profile
+     | 指定一组构建过程的引入配置，可使用上述一种或多种机制激活。
+     | 为了支持继承，以及通过 <activatedProfiles/> 或命令行激活 profile，
+     | profile 必须具有唯一的 ID。
+     |
+     | 推荐为 profile 使用一致的命名规范，例如“env-dev”“env-test”
+     | “env-production”“user-jdcasey”“user-brett”等。
+     | 这样更直观地理解这组 profile 所要实现的目的，
+     | 尤其是在调试时只有 profile ID 列表的情况下。
+     |
+     | 此 profile 示例使用 JDK 版本触发激活，并提供特定于 JDK 的仓库。
+    <profile>
+      <id>jdk-1.4</id>
+
+      <activation>
+        <jdk>1.4</jdk>
+      </activation>
+
+      <repositories>
+        <repository>
+          <id>jdk14</id>
+          <name>JDK 1.4 构建仓库</name>
+          <url>http://www.myhost.com/maven/jdk14</url>
+          <layout>default</layout>
+          <snapshotPolicy>always</snapshotPolicy>
+        </repository>
+      </repositories>
+    </profile>
+    -->
+
+    <!--
+     | 以下是另一个 profile，由属性“target-env”的值“dev”激活，
+     | 并提供 Tomcat 实例的特定路径。要使用该配置，
+     | 插件配置可能如下所示：
+     |
+     | ...
+     | <plugin>
+     |   <groupId>org.myco.myplugins</groupId>
+     |   <artifactId>myplugin</artifactId>
+     |
+     |   <configuration>
+     |     <tomcatLocation>${tomcatPath}</tomcatLocation>
+     |   </configuration>
+     | </plugin>
+     | ...
+     |
+     | 注意：如果只希望在有人将“target-env”设为任意值时注入此配置，
+     |       可以省略 activation-property 内的 <value/>。
+     |
+    <profile>
+      <id>env-dev</id>
+
+      <activation>
+        <property>
+          <name>target-env</name>
+          <value>dev</value>
+        </property>
+      </activation>
+
+      <properties>
+        <tomcatPath>/path/to/tomcat/instance</tomcatPath>
+      </properties>
+    </profile>
+    -->
+  </profiles>
+
+  <!-- activeProfiles
+   | 列出适用于所有构建的活动 profile。
+   |
+  <activeProfiles>
+    <activeProfile>alwaysActiveProfile</activeProfile>
+    <activeProfile>anotherAlwaysActiveProfile</activeProfile>
+  </activeProfiles>
+  -->
+</settings>
